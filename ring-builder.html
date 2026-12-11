@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design Your Ring — Véris Ring Builder</title>
@@ -8,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <style>
     .builder-wrap {
@@ -33,14 +34,15 @@
       width: 100%;
       max-width: 320px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
     }
     .preview-eyebrow {
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--secondary);
     }
@@ -54,11 +56,11 @@
       background: transparent;
       border: none;
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 5px 9px;
+      padding: 8px 12px;
       color: var(--secondary);
       cursor: pointer;
       transition: all var(--transition-base);
@@ -98,7 +100,7 @@
       border: 1px solid rgba(208, 197, 175, 0.35);
       padding: 4px 12px;
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -144,9 +146,9 @@
       flex: 1;
       padding: var(--space-4) var(--space-3);
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--secondary);
       cursor: pointer;
@@ -166,7 +168,7 @@
       height: 20px;
       border-radius: 50%;
       border: 1px solid rgba(208,197,175,0.4);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -189,9 +191,9 @@
     .option-group { display: flex; flex-direction: column; gap: var(--space-3); }
     .option-group-label {
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--on-surface);
       margin-bottom: var(--space-1);
@@ -227,7 +229,7 @@
     .setting-option.active .setting-icon { color: var(--primary-container); }
     .setting-name {
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -256,7 +258,7 @@
     .shape-svg { width: 32px; height: 32px; }
     .shape-name {
       font-family: var(--font-sans);
-      font-size: 0.4rem;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -281,12 +283,12 @@
       cursor: pointer;
     }
     .carat-ticks { display: flex; justify-content: space-between; margin-top: var(--space-2); }
-    .carat-tick { font-family: var(--font-sans); font-size: 0.4rem; font-weight: 600; letter-spacing: 0.1em; color: var(--secondary); }
+    .carat-tick { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; color: var(--secondary); }
     .grade-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
     .grade-btn {
       padding: 8px 14px;
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.15em;
       border: 1px solid rgba(208,197,175,0.3);
@@ -310,8 +312,8 @@
     }
     .price-lines { border-top: 1px solid rgba(208,197,175,0.3); padding-top: var(--space-3); }
     .price-row { display: flex; justify-content: space-between; padding: var(--space-2) 0; }
-    .price-row-key { font-family: var(--font-sans); font-size: 0.5625rem; color: var(--secondary); }
-    .price-row-val { font-family: var(--font-sans); font-size: 0.5625rem; font-weight: 500; }
+    .price-row-key { font-family: var(--font-sans); font-size: 0.6875rem; color: var(--secondary); }
+    .price-row-val { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; }
     .nav-btns { display: flex; gap: var(--space-3); }
     .request-modal {
       position: fixed;
@@ -358,9 +360,9 @@
       }
       .mobile-builder-label {
         font-family: var(--font-sans);
-        font-size: 0.5rem;
+        font-size: 0.6875rem;
         font-weight: 700;
-        letter-spacing: 0.25em;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--primary-container);
         margin-bottom: 2px;
@@ -381,12 +383,14 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="announcement-banner">
-  <div class="announcement-ticker">
-    <span>Custom rings crafted in 3–4 weeks <span class="dot-sep"></span> Complimentary design consultation <span class="dot-sep"></span> Free resizing within 30 days</span>
-    <span>Custom rings crafted in 3–4 weeks <span class="dot-sep"></span> Complimentary design consultation <span class="dot-sep"></span> Free resizing within 30 days</span>
-  </div>
+<div class="announcement-banner" role="region" aria-label="Véris promises">
+  <ul class="announcement-list">
+    <li>Custom rings crafted in 3–4 weeks</li>
+    <li>Complimentary design consultation</li>
+    <li>Free resizing within 30 days</li>
+  </ul>
 </div>
 
 <header class="site-nav">
@@ -427,10 +431,9 @@
   <div class="request-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6)">
       <div>
-        <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:var(--primary);margin-bottom:4px">Bespoke Commission</div>
         <h3 style="font-family:var(--font-serif);font-size:1.375rem;font-weight:400">Request Your Quote</h3>
       </div>
-      <button onclick="closeRequestModal()" style="font-family:var(--font-sans);font-size:0.45rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--secondary);cursor:pointer;background:none;border:none">Close</button>
+      <button onclick="closeRequestModal()" style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);cursor:pointer;background:none;border:none">Close</button>
     </div>
     <div id="request-summary" style="background:var(--surface-low);padding:var(--space-4);margin-bottom:var(--space-6);font-family:var(--font-sans);font-size:0.6875rem;line-height:1.8;color:var(--secondary)"></div>
     <form onsubmit="submitRequest(event)" style="display:flex;flex-direction:column;gap:var(--space-6)">
@@ -469,7 +472,7 @@
   <div class="mobile-builder-price" id="mob-price">$2,250</div>
 </div>
 
-<div class="builder-wrap">
+<div class="builder-wrap" id="main" tabindex="-1">
   <!-- Preview Pane -->
   <div class="preview-pane">
     <div class="preview-header">
@@ -489,20 +492,19 @@
     </div>
     <!-- Config summary -->
     <div style="width:100%;max-width:320px;display:flex;flex-direction:column;gap:var(--space-2)">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span style="font-family:var(--font-sans);font-size:0.45rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--secondary)">Estimated Price</span>
-        <span style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--primary)" id="preview-tag-badge">18K Yellow Gold · 2.00 CT</span>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--space-1) var(--space-3)">
+        <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);white-space:nowrap">Estimated Price</span>
+        <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--primary)" id="preview-tag-badge">18K Yellow Gold · 2.00 CT</span>
       </div>
       <div id="preview-price" style="font-family:var(--font-serif);font-size:2.5rem;font-weight:300;color:var(--primary);letter-spacing:-0.02em">$2,400</div>
-      <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--secondary)">Includes IGI Dossier · Complimentary Resizing</div>
+      <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--secondary)">Includes IGI Dossier · Complimentary Resizing</div>
     </div>
-    <div id="preview-summary" style="width:100%;max-width:320px;font-family:var(--font-sans);font-size:0.5625rem;line-height:1.8;color:var(--secondary)"></div>
+    <div id="preview-summary" style="width:100%;max-width:320px;font-family:var(--font-sans);font-size:0.8125rem;line-height:1.8;color:var(--secondary)"></div>
   </div>
 
   <!-- Config Pane -->
   <div class="config-pane">
     <div>
-      <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Véris Bespoke</div>
       <h1 style="font-family:var(--font-serif);font-size:1.75rem;font-weight:400;letter-spacing:-0.01em">Design Your Ring</h1>
     </div>
 
@@ -557,38 +559,38 @@
       <div class="option-group">
         <div class="option-group-label">Metal</div>
         <div class="chips-row" style="display:flex;flex-wrap:wrap;gap:var(--space-2)">
-          <button class="metal-chip active" data-metal="18K Yellow Gold" data-metal-add="0" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.5rem">Yellow Gold</button>
-          <button class="metal-chip" data-metal="18K White Gold" data-metal-add="120" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.5rem">White Gold</button>
-          <button class="metal-chip" data-metal="18K Rose Gold" data-metal-add="80" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.5rem">Rose Gold</button>
-          <button class="metal-chip" data-metal="Platinum" data-metal-add="500" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.5rem">Platinum</button>
+          <button class="metal-chip active" data-metal="18K Yellow Gold" data-metal-add="0" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.6875rem">Yellow Gold</button>
+          <button class="metal-chip" data-metal="18K White Gold" data-metal-add="120" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.6875rem">White Gold</button>
+          <button class="metal-chip" data-metal="18K Rose Gold" data-metal-add="80" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.6875rem">Rose Gold</button>
+          <button class="metal-chip" data-metal="Platinum" data-metal-add="500" onclick="selectMetal(this)" style="padding:10px 14px;font-size:0.6875rem">Platinum</button>
         </div>
       </div>
 
       <div class="option-group">
         <div class="option-group-label">Band Width</div>
         <div class="chips-row" style="display:flex;flex-wrap:wrap;gap:var(--space-2)">
-          <button class="metal-chip active" data-width="1.5mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.5rem">1.5mm Delicate</button>
-          <button class="metal-chip" data-width="2.0mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.5rem">2.0mm Classic</button>
-          <button class="metal-chip" data-width="2.5mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.5rem">2.5mm Bold</button>
-          <button class="metal-chip" data-width="3.0mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.5rem">3.0mm Statement</button>
+          <button class="metal-chip active" data-width="1.5mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.6875rem">1.5mm Delicate</button>
+          <button class="metal-chip" data-width="2.0mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.6875rem">2.0mm Classic</button>
+          <button class="metal-chip" data-width="2.5mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.6875rem">2.5mm Bold</button>
+          <button class="metal-chip" data-width="3.0mm" onclick="selectBand(this)" style="padding:10px 14px;font-size:0.6875rem">3.0mm Statement</button>
         </div>
       </div>
 
       <div class="option-group">
         <div class="option-group-label" style="display:flex;justify-content:space-between;align-items:center">
           <span>Ring Size (US)</span>
-          <button data-sizeguide-open style="font-family:var(--font-sans);font-size:0.45rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--primary);background:none;border:none;border-bottom:1px solid var(--primary);cursor:pointer">Size Guide</button>
+          <button data-sizeguide-open style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--primary);background:none;border:none;border-bottom:1px solid var(--primary);cursor:pointer">Size Guide</button>
         </div>
         <div class="chips-row" style="display:flex;flex-wrap:wrap;gap:var(--space-2)">
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">4</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">4.5</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">5</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">5.5</button>
-          <button class="metal-chip active" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">6</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">6.5</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">7</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">7.5</button>
-          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.45rem">8</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">4</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">4.5</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">5</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">5.5</button>
+          <button class="metal-chip active" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">6</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">6.5</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">7</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">7.5</button>
+          <button class="metal-chip" onclick="selectRingSize(this)" style="padding:8px 12px;font-size:0.6875rem">8</button>
         </div>
       </div>
 
@@ -690,18 +692,18 @@
     <!-- Step 3: Review -->
     <div class="step-panel" id="step-2">
       <div style="display:flex;flex-direction:column;gap:var(--space-4)">
-        <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:var(--primary)">Your Bespoke Configuration</div>
+        <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">Your Bespoke Configuration</div>
         <div id="review-details" style="display:flex;flex-direction:column;gap:0"></div>
       </div>
 
       <div style="background:var(--surface-low);padding:var(--space-6)">
-        <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--secondary);margin-bottom:var(--space-3)">Estimated Investment</div>
+        <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);margin-bottom:var(--space-3)">Estimated Investment</div>
         <div id="review-price" style="font-family:var(--font-serif);font-size:2.5rem;font-weight:300;color:var(--primary);letter-spacing:-0.02em">$2,400</div>
-        <p style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:300;color:var(--secondary);margin-top:var(--space-3);line-height:1.7">Final price confirmed at consultation. No obligation. Our design team will contact you within 24 hours to finalize specifications.</p>
+        <p style="font-family:var(--font-sans);font-size:0.8125rem;color:var(--secondary);margin-top:var(--space-3);line-height:1.7">Final price confirmed at consultation. No obligation. Our design team will contact you within 24 hours to finalize specifications.</p>
       </div>
 
-      <div style="background:rgba(212,175,55,0.08);padding:var(--space-4);border-left:2px solid var(--primary-container)">
-        <p style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:300;color:var(--on-surface);line-height:1.7"><strong style="font-weight:600">Complimentary services included:</strong> IGI Certification · Signature Véris presentation box · Insured worldwide shipping · 30-day free resize · Certificate of authenticity</p>
+      <div style="background:rgba(212,175,55,0.1);padding:var(--space-4)">
+        <p style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:400;color:var(--on-surface);line-height:1.7"><strong style="font-weight:600">Complimentary services included:</strong> IGI Certification · Signature Véris presentation box · Insured worldwide shipping · 30-day free resize · Certificate of authenticity</p>
       </div>
 
       <div class="nav-btns">
@@ -751,7 +753,7 @@
       </div>
       <div>
         <div class="footer-col-title">Newsletter</div>
-        <p style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:rgba(243,240,239,0.5);line-height:1.7;margin-bottom:var(--space-4)">Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
+        <p style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:400;color:rgba(243,240,239,0.72);line-height:1.7;margin-bottom:var(--space-4)">Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
         <form class="footer-newsletter-form" data-newsletter-form>
           <input type="email" class="footer-newsletter-input" placeholder="YOUR EMAIL" required />
           <button class="footer-newsletter-btn" type="submit" aria-label="Subscribe">arrow_forward</button>
@@ -912,8 +914,8 @@
     if (el) {
       el.innerHTML = rows.map(([k, v]) => `
         <div style="display:flex;justify-content:space-between;padding:var(--space-3) 0;border-bottom:1px solid rgba(208,197,175,0.2)">
-          <span style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--secondary)">${k}</span>
-          <span style="font-family:var(--font-sans);font-size:0.5625rem">${v}</span>
+          <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary)">${k}</span>
+          <span style="font-family:var(--font-sans);font-size:0.6875rem">${v}</span>
         </div>
       `).join('');
     }

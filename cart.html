@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cart & Checkout — Véris Diamonds</title>
@@ -8,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <style>
     .cart-page {
@@ -28,7 +29,7 @@
     }
     .cart-item-count {
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       font-weight: 300;
       letter-spacing: 0.15em;
       color: var(--secondary);
@@ -84,7 +85,7 @@
       border-top: 1px solid rgba(208,197,175,0.3);
       margin-top: var(--space-2);
     }
-    .total-label { font-family: var(--font-sans); font-size: 0.5rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; }
+    .total-label { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
     .total-amount { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 300; color: var(--primary); }
     .promo-wrap { display: flex; gap: 0; margin: var(--space-4) 0; }
     .promo-input {
@@ -94,7 +95,7 @@
       border-right: none;
       padding: 10px 14px;
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       color: var(--on-surface);
       outline: none;
       letter-spacing: 0.1em;
@@ -105,7 +106,7 @@
       border: 1px solid rgba(208,197,175,0.4);
       padding: 10px 16px;
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -126,8 +127,8 @@
       align-items: center;
       gap: var(--space-3);
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
-      font-weight: 300;
+      font-size: 0.8125rem;
+      font-weight: 400;
       color: var(--secondary);
     }
     .trust-row-icon { font-family: 'Material Symbols Outlined'; font-size: 15px; color: var(--primary-container); font-variation-settings: 'FILL' 0,'wght' 200; }
@@ -153,7 +154,7 @@
     }
     .ck-crumb {
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -210,12 +211,14 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="announcement-banner">
-  <div class="announcement-ticker">
-    <span>Complimentary insured shipping · Secure 256-bit SSL checkout · 30-day free returns</span>
-    <span>Complimentary insured shipping · Secure 256-bit SSL checkout · 30-day free returns</span>
-  </div>
+<div class="announcement-banner" role="region" aria-label="Véris promises">
+  <ul class="announcement-list">
+    <li>Complimentary insured shipping</li>
+    <li>Secure 256-bit SSL checkout</li>
+    <li>30-day free returns</li>
+  </ul>
 </div>
 
 <header class="site-nav">
@@ -251,11 +254,10 @@
   <div class="search-results" id="search-results"></div>
 </div>
 
-<section class="cart-hero">
+<section class="cart-hero" id="main" tabindex="-1">
   <div class="container">
     <div class="cart-hero-inner">
       <div>
-        <div class="section-eyebrow" style="margin-bottom:var(--space-2)" id="page-label">Your Selections</div>
         <h1 class="display-sm" id="page-title">Shopping Cart</h1>
       </div>
       <div class="cart-item-count" id="cart-item-count"></div>
@@ -289,7 +291,7 @@
 
         <!-- Order Summary -->
         <div class="order-summary" id="order-summary" style="display:none">
-          <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:var(--secondary);margin-bottom:var(--space-8)">Order Summary</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);margin-bottom:var(--space-8)">Order Summary</div>
           <!-- Mini cart items in summary -->
           <div id="summary-items"></div>
           <div style="margin-top:var(--space-4)">
@@ -303,7 +305,7 @@
             <input class="promo-input" placeholder="TRY: VERIS10" type="text" id="promo-input" />
             <button class="promo-btn" onclick="applyPromo()">Apply</button>
           </div>
-          <div id="promo-result" style="font-family:var(--font-sans);font-size:0.525rem;height:16px;margin-bottom:var(--space-2)"></div>
+          <div id="promo-result" style="font-family:var(--font-sans);font-size:0.6875rem;height:16px;margin-bottom:var(--space-2)"></div>
           <div class="summary-total">
             <span class="total-label">Total</span>
             <span class="total-amount" id="s-total">$0</span>
@@ -399,21 +401,21 @@
               </div>
               <!-- Shipping method -->
               <div>
-                <div style="font-family:var(--font-sans);font-size:0.5rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:var(--space-4)">Shipping Method</div>
+                <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:var(--space-4)">Shipping Method</div>
                 <div style="display:flex;flex-direction:column;gap:var(--space-3)">
                   <label style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4);border:1px solid var(--primary-container);cursor:pointer;background:rgba(212,175,55,0.04)">
                     <input type="radio" name="shipping" value="0" checked onchange="updateShipping(0)" style="accent-color:var(--primary)" />
                     <div>
-                      <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Complimentary Insured Express</div>
-                      <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:300;color:var(--secondary);margin-top:2px">7–14 business days · Armored courier</div>
+                      <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Complimentary Insured Express</div>
+                      <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:var(--secondary);margin-top:2px">7–14 business days · Armored courier</div>
                     </div>
                     <span style="margin-left:auto;font-family:var(--font-serif);font-size:0.875rem;font-style:italic;color:var(--primary)">Free</span>
                   </label>
                   <label style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4);border:1px solid rgba(208,197,175,0.3);cursor:pointer">
                     <input type="radio" name="shipping" value="95" onchange="updateShipping(95)" style="accent-color:var(--primary)" />
                     <div>
-                      <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">White Glove Priority</div>
-                      <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:300;color:var(--secondary);margin-top:2px">3–5 business days · Hand-delivered</div>
+                      <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">White Glove Priority</div>
+                      <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:var(--secondary);margin-top:2px">3–5 business days · Hand-delivered</div>
                     </div>
                     <span style="margin-left:auto;font-family:var(--font-serif);font-size:0.875rem;font-style:italic;color:var(--primary)">$95</span>
                   </label>
@@ -432,10 +434,10 @@
             <div style="display:flex;flex-direction:column;gap:var(--space-8)">
               <!-- Card icons -->
               <div style="display:flex;gap:var(--space-3)">
-                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.15em">VISA</div>
-                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.15em">MC</div>
-                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.15em">AMEX</div>
-                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.15em">PayPal</div>
+                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.15em">VISA</div>
+                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.15em">MC</div>
+                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.15em">AMEX</div>
+                <div style="padding:6px 10px;border:1px solid rgba(208,197,175,0.3);font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.15em">PayPal</div>
               </div>
               <div class="form-group">
                 <label class="form-label" for="pay-card">Card Number *</label>
@@ -461,7 +463,7 @@
               </div>
               <div style="background:var(--surface-low);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-3)">
                 <span style="font-family:'Material Symbols Outlined';font-size:16px;color:var(--primary-container);font-variation-settings:'FILL' 0,'wght' 200">lock</span>
-                <span style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:300;color:var(--secondary)">All transactions are encrypted and secured with 256-bit SSL. Your card details are never stored.</span>
+                <span style="font-family:var(--font-sans);font-size:0.8125rem;color:var(--secondary)">All transactions are encrypted and secured with 256-bit SSL. Your card details are never stored.</span>
               </div>
               <div style="display:flex;gap:var(--space-3)">
                 <button class="btn btn-ghost" onclick="nextStep(2)">← Back</button>
@@ -475,7 +477,7 @@
 
         <!-- Summary sidebar -->
         <div class="order-summary">
-          <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:var(--secondary);margin-bottom:var(--space-6)">Order Summary</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);margin-bottom:var(--space-6)">Order Summary</div>
           <div id="ck-summary-items"></div>
           <div style="margin-top:var(--space-4)">
             <div class="summary-row"><span class="summary-key">Subtotal</span><span class="summary-val" id="ck-subtotal">$0</span></div>
@@ -498,19 +500,18 @@
           <span class="confirm-icon">check</span>
         </div>
         <div>
-          <div class="section-eyebrow" style="text-align:center;margin-bottom:var(--space-3)">Commission Confirmed</div>
           <h2 style="font-family:var(--font-serif);font-size:2rem;font-weight:400;text-align:center;margin-bottom:var(--space-4)">Thank you for your<br/><em style="font-weight:300">Véris order.</em></h2>
           <p style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:300;color:var(--secondary);text-align:center;max-width:480px;line-height:1.8">Your confirmation and IGI certification documents have been dispatched to your email. Our master artisans in Surat will begin crafting your piece within 24 hours.</p>
         </div>
 
         <div style="background:var(--surface-low);padding:var(--space-6) var(--space-8);min-width:320px">
           <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
-            <span style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--secondary)">Order Reference</span>
+            <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary)">Order Reference</span>
             <span style="font-family:var(--font-serif);font-style:italic;font-size:0.875rem;color:var(--primary)">VRS-<span id="order-num"></span></span>
           </div>
           <div style="display:flex;justify-content:space-between">
-            <span style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--secondary)">Estimated Delivery</span>
-            <span style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:500" id="order-est-arrival">7–14 Business Days</span>
+            <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary)">Estimated Delivery</span>
+            <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:500" id="order-est-arrival">7–14 Business Days</span>
           </div>
         </div>
 
@@ -519,9 +520,9 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)">
             <div>
               <div style="font-family:var(--font-serif);font-size:1.125rem;font-weight:400">Official Atelier Receipt</div>
-              <div style="font-family:var(--font-sans);font-size:0.5625rem;color:var(--secondary);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px" id="receipt-date"></div>
+              <div style="font-family:var(--font-sans);font-size:0.6875rem;color:var(--secondary);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px" id="receipt-date"></div>
             </div>
-            <button onclick="window.print()" class="btn btn-ghost btn-sm" style="padding:6px 14px;font-size:0.5625rem">Print / PDF 🖨</button>
+            <button onclick="window.print()" class="btn btn-ghost btn-sm" style="padding:6px 14px;font-size:0.6875rem">Print / PDF 🖨</button>
           </div>
           <div class="receipt-divider"></div>
           <div id="receipt-items-list"></div>
@@ -578,7 +579,7 @@
       </div>
       <div>
         <div class="footer-col-title">Newsletter</div>
-        <p style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:rgba(243,240,239,0.5);line-height:1.7;margin-bottom:var(--space-4)">Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
+        <p style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:400;color:rgba(243,240,239,0.72);line-height:1.7;margin-bottom:var(--space-4)">Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
         <form class="footer-newsletter-form" data-newsletter-form>
           <input type="email" class="footer-newsletter-input" placeholder="YOUR EMAIL" required />
           <button class="footer-newsletter-btn" type="submit" aria-label="Subscribe">arrow_forward</button>
@@ -659,8 +660,8 @@
           <img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover" />
         </div>
         <div>
-          <div style="font-family:var(--font-sans);font-size:0.5rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--secondary);margin-bottom:4px">Véris Atelier</div>
-          <div style="font-family:var(--font-sans);font-size:0.625rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px">${item.name}</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);margin-bottom:4px">Véris Atelier</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px">${item.name}</div>
           <div style="font-family:var(--font-serif);font-size:0.875rem;font-style:italic;color:var(--secondary);font-weight:300;margin-bottom:var(--space-2)">${item.variant}</div>
           <div class="cart-qty">
             <button class="cart-qty-btn" data-action="dec" data-id="${item.id}" data-variant="${item.variant}" aria-label="Decrease quantity">−</button>
@@ -671,7 +672,7 @@
         </div>
         <div style="text-align:right">
           <div style="font-family:var(--font-serif);font-size:1.125rem;font-weight:300;color:var(--primary)">$${(item.price * item.qty).toLocaleString()}</div>
-          <div style="font-family:var(--font-sans);font-size:0.45rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--secondary);margin-top:4px">$${item.price.toLocaleString()} each</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--secondary);margin-top:4px">$${item.price.toLocaleString()} each</div>
         </div>
       </div>
     `).join('');
@@ -732,11 +733,11 @@
       <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-4);align-items:center">
         <div style="width:48px;height:48px;flex-shrink:0;overflow:hidden;position:relative">
           <img src="${i.img}" style="width:100%;height:100%;object-fit:cover" />
-          <div style="position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:var(--inverse-surface);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:0.45rem;font-weight:700;color:var(--inverse-on-surface)">${i.qty}</div>
+          <div style="position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:var(--inverse-surface);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;color:var(--inverse-on-surface)">${i.qty}</div>
         </div>
         <div style="flex:1;min-width:0">
-          <div style="font-family:var(--font-sans);font-size:0.5rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.name}</div>
-          <div style="font-family:var(--font-sans);font-size:0.5rem;font-weight:300;color:var(--secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.variant}</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.name}</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:var(--secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.variant}</div>
         </div>
         <div style="font-family:var(--font-serif);font-size:0.875rem;font-style:italic;color:var(--primary);white-space:nowrap">$${(i.price*i.qty).toLocaleString()}</div>
       </div>
@@ -780,14 +781,14 @@
       discountRate = 0.10;
       fixedDiscount = 0;
       appliedCode = 'VERIS10';
-      resultEl.innerHTML = '<span style="color:var(--primary);font-family:var(--font-sans);font-size:0.5rem;font-weight:600;letter-spacing:0.15em">✓ 10% privilege discount applied</span>';
+      resultEl.innerHTML = '<span style="color:var(--primary);font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.15em">✓ 10% privilege discount applied</span>';
       Toast.show('Promo code VERIS10 applied — 10% deducted!', 'local_offer');
       updateSummary();
     } else if (code === 'ATELIER50') {
       discountRate = 0;
       fixedDiscount = 50;
       appliedCode = 'ATELIER50';
-      resultEl.innerHTML = '<span style="color:var(--primary);font-family:var(--font-sans);font-size:0.5rem;font-weight:600;letter-spacing:0.15em">✓ $50 atelier credit applied</span>';
+      resultEl.innerHTML = '<span style="color:var(--primary);font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.15em">✓ $50 atelier credit applied</span>';
       Toast.show('Promo code ATELIER50 applied — $50 deducted!', 'local_offer');
       updateSummary();
     } else if (code === '') {
@@ -797,7 +798,7 @@
       resultEl.innerHTML = '';
       updateSummary();
     } else {
-      resultEl.innerHTML = '<span style="color:var(--error);font-family:var(--font-sans);font-size:0.5rem;font-weight:600;letter-spacing:0.15em">Invalid code. Try "VERIS10"</span>';
+      resultEl.innerHTML = '<span style="color:var(--error);font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.15em">Invalid code. Try "VERIS10"</span>';
     }
   }
 
@@ -805,7 +806,6 @@
     if (Cart.get().length === 0) return;
     document.getElementById('cart-view').classList.remove('active');
     document.getElementById('checkout-view').classList.add('active');
-    document.getElementById('page-label').textContent = 'Secure Checkout';
     document.getElementById('page-title').textContent = 'Checkout';
     updateSummary();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -814,7 +814,6 @@
   function backToCart() {
     document.getElementById('checkout-view').classList.remove('active');
     document.getElementById('cart-view').classList.add('active');
-    document.getElementById('page-label').textContent = 'Your Selections';
     document.getElementById('page-title').textContent = 'Shopping Cart';
   }
 
@@ -952,7 +951,7 @@
       <div class="receipt-row" style="margin-bottom:var(--space-2)">
         <div>
           <div style="font-weight:600">${item.name} × ${item.qty}</div>
-          <div style="font-size:0.5625rem;color:var(--secondary)">${item.variant}</div>
+          <div style="font-size:0.6875rem;color:var(--secondary)">${item.variant}</div>
         </div>
         <div style="font-family:var(--font-serif);font-size:0.875rem">$${(item.price * item.qty).toLocaleString()}</div>
       </div>
@@ -970,7 +969,6 @@
     // Switch to confirmation view
     document.getElementById('checkout-view').classList.remove('active');
     document.getElementById('confirm-view').classList.add('active');
-    document.getElementById('page-label').textContent = 'Commission Confirmed';
     document.getElementById('page-title').textContent = 'Thank You';
 
     // Clear cart and update badges
