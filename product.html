@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Aura Ring — Véris Diamonds</title>
@@ -8,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <style>
     .pdp-layout {
@@ -87,7 +88,7 @@
       align-items: center;
       gap: var(--space-2);
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -95,16 +96,16 @@
     }
     .breadcrumb a { color: var(--secondary); transition: color var(--transition-base); }
     .breadcrumb a:hover { color: var(--primary); }
-    .pdp-name { font-family: var(--font-sans); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; }
+    .pdp-name { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
     .pdp-title { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 300; letter-spacing: -0.01em; color: var(--on-surface); }
     .pdp-price { font-family: var(--font-serif); font-size: 2rem; font-weight: 300; color: var(--primary); letter-spacing: -0.02em; }
-    .pdp-price-note { font-family: var(--font-sans); font-size: 0.5rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); }
-    .option-label { font-family: var(--font-sans); font-size: 0.5rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--on-surface); margin-bottom: var(--space-3); display: flex; justify-content: space-between; }
+    .pdp-price-note { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); }
+    .option-label { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--on-surface); margin-bottom: var(--space-3); display: flex; justify-content: space-between; }
     .chips-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .metal-chip, .size-chip {
       padding: 10px 16px;
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -122,9 +123,9 @@
       padding: var(--space-2) var(--space-4);
       background: var(--surface-low);
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--on-surface);
     }
@@ -136,7 +137,7 @@
       background: rgba(208,197,175,0.2);
     }
     .spec-cell { background: var(--surface-lowest); padding: var(--space-4) var(--space-4); }
-    .spec-key { font-family: var(--font-sans); font-size: 0.45rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--secondary); margin-bottom: 4px; }
+    .spec-key { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); margin-bottom: 4px; }
     .spec-val { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 400; }
     .add-to-cart-section { display: flex; flex-direction: column; gap: var(--space-3); }
     .complement-section { background: var(--surface-low); padding: var(--space-16) 0; }
@@ -188,12 +189,15 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="announcement-banner">
-  <div class="announcement-ticker">
-    <span>Complimentary global shipping <span class="dot-sep"></span> IGI Certified Brilliance <span class="dot-sep"></span> Free resizing within 30 days <span class="dot-sep"></span> 100% conflict-free</span>
-    <span>Complimentary global shipping <span class="dot-sep"></span> IGI Certified Brilliance <span class="dot-sep"></span> Free resizing within 30 days <span class="dot-sep"></span> 100% conflict-free</span>
-  </div>
+<div class="announcement-banner" role="region" aria-label="Véris promises">
+  <ul class="announcement-list">
+    <li>Complimentary global shipping</li>
+    <li>IGI Certified Brilliance</li>
+    <li>Free resizing within 30 days</li>
+    <li>100% conflict-free</li>
+  </ul>
 </div>
 
 <header class="site-nav">
@@ -230,7 +234,7 @@
 </div>
 
 <!-- PDP Layout -->
-<div class="pdp-layout">
+<div class="pdp-layout" id="main" tabindex="-1">
   <!-- Gallery -->
   <div class="pdp-gallery">
     <div class="pdp-thumbnails" id="pdp-thumbs">
@@ -238,9 +242,9 @@
     </div>
     <!-- Main Image with Loupe -->
     <div class="pdp-main-image" id="pdp-main" onmousemove="moveLoup(event)" onmouseleave="hideLoup()" ontouchmove="moveLoup(event)" ontouchend="hideLoup()" ontouchcancel="hideLoup()">
-      <img id="main-img" src="" alt="" />
+      <img id="main-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" />
       <div class="loupe-ring" id="loupe">
-        <img id="loupe-img" src="" alt="" />
+        <img id="loupe-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" />
       </div>
     </div>
   </div>
@@ -254,13 +258,13 @@
     </div>
 
     <div>
-      <div class="pdp-name" id="pdp-tag-eyebrow" style="margin-bottom:var(--space-2)">Véris Atelier</div>
-      <h1 class="pdp-title" id="pdp-title" style="margin-bottom:var(--space-3)">Product Name</h1>
+      <h1 class="pdp-title" id="pdp-title" style="margin-bottom:var(--space-2)">Product Name</h1>
+      <div class="pdp-name" id="pdp-tag-eyebrow" style="margin-bottom:var(--space-4)">Véris Atelier</div>
       <div style="display:flex;align-items:center;gap:var(--space-4)">
         <div class="stars" id="pdp-stars" style="display:flex;gap:3px">
           <!-- Injected by JS -->
         </div>
-        <span style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:600;letter-spacing:0.15em;color:var(--secondary)" id="pdp-review-count"></span>
+        <span style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.15em;color:var(--secondary)" id="pdp-review-count"></span>
       </div>
     </div>
 
@@ -298,7 +302,7 @@
     <div id="size-section">
       <div class="option-label">
         <span id="size-type-label">Ring Size (US)</span>
-        <button data-sizeguide-open style="font-family:var(--font-sans);font-size:0.45rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary);font-style:normal;border-bottom:1px solid var(--primary);padding-bottom:1px;background:none;border-top:none;border-left:none;border-right:none;cursor:pointer">Sizing Guide</button>
+        <button data-sizeguide-open style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary);font-style:normal;border-bottom:1px solid var(--primary);padding-bottom:1px;background:none;border-top:none;border-left:none;border-right:none;cursor:pointer">Sizing Guide</button>
       </div>
       <div class="chips-row" id="size-chips">
         <!-- Injected by JS -->
@@ -335,7 +339,7 @@
 
     <!-- Diamond Specs -->
     <div>
-      <div style="font-family:var(--font-sans);font-size:0.5rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:var(--space-4)">Atelier Specifications</div>
+      <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:var(--space-4)">Atelier Specifications</div>
       <div class="spec-grid" id="pdp-specs">
         <!-- Injected by JS -->
       </div>
@@ -364,7 +368,6 @@
   <div class="container">
     <div class="section-head-row reveal">
       <div>
-        <div class="section-eyebrow">Complete the Look</div>
         <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem)">Curated Pairings</h2>
       </div>
     </div>
@@ -409,7 +412,7 @@
       </div>
       <div>
         <div class="footer-col-title">Newsletter</div>
-        <p style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:rgba(243,240,239,0.5);line-height:1.7;margin-bottom:var(--space-4)">Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
+        <p style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:400;color:rgba(243,240,239,0.72);line-height:1.7;margin-bottom:var(--space-4)">Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
         <form class="footer-newsletter-form" data-newsletter-form>
           <input type="email" class="footer-newsletter-input" placeholder="YOUR EMAIL" required />
           <button class="footer-newsletter-btn" type="submit" aria-label="Subscribe">arrow_forward</button>

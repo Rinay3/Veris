@@ -57,3 +57,13 @@ All components must adhere to the **0px Roundedness Scale**—no exceptions. Sha
 *   **Don't** use standard "Material" icons. Use ultra-thin (1pt) custom stroke icons to match the `manrope` weight.
 *   **Don't** use pure black (#000000). Use `on_surface` (#1c1b1b) for text to maintain a softer, more sophisticated "charcoal" feel.
 *   **Don't** use motion blurs or "bouncy" animations. Transitions should be linear or "ease-out" and timed at 300ms–500ms to feel deliberate and cinematic.
+## 7. Quality Floor
+These hold on every page and override any older inline value.
+
+*   **Type floor:** no functional text below `label-sm` (0.6875rem / 11px). Tracked uppercase labels stay at or under 0.2em tracking once they reach that size. Running copy (descriptions, trust notes, receipts, footer links) is at least 0.8125rem at weight 400.
+*   **Uppercase is for labels only.** Sentences and paragraphs keep their written case.
+*   **No kicker labels above headings.** The heading carries the section; if the words matter, put them in the heading or the body.
+*   **No auto-scrolling text.** The announcement bar is a static list; on narrow screens it crossfades one promise at a time and stops for reduced motion.
+*   **Contrast:** text on `inverse_surface` uses `inverse_on_surface` at 60% opacity or more. Gold text on light surfaces uses `primary` (#735c00), never `primary_container`, which is for fills and dark grounds.
+*   **Focus:** keyboard focus is a 2px `primary` outline offset 3px (`primary_container` on dark and photographic grounds). Every page has a "Skip to content" link.
+*   **Motion:** transitions use `--ease-out-expo` (cubic-bezier(0.16, 1, 0.3, 1)); `prefers-reduced-motion` turns them off.

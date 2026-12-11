@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Véris Diamonds — Engineered Diamonds. Timeless Luxury.</title>
@@ -13,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <style>
@@ -56,15 +57,6 @@
       margin-top: 20px;
     }
 
-    .hero-eyebrow {
-      font-family: var(--font-sans);
-      font-size: 0.5625rem;
-      font-weight: 600;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--primary-container);
-      margin-bottom: var(--space-4);
-    }
 
     .hero-title {
       font-family: var(--font-serif);
@@ -84,14 +76,13 @@
 
     .hero-sub {
       font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 300;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.86);
       margin-bottom: var(--space-8);
-      max-width: 380px;
-      line-height: 1.8;
+      max-width: 400px;
+      line-height: 1.7;
     }
 
     .hero-actions {
@@ -121,8 +112,8 @@
 
     .hero-scroll-label {
       font-family: var(--font-sans);
-      font-size: 0.45rem;
-      letter-spacing: 0.3em;
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       writing-mode: vertical-lr;
     }
@@ -175,17 +166,17 @@
 
     .trust-title {
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
 
     .trust-desc {
       font-family: var(--font-sans);
-      font-size: 0.6875rem;
-      font-weight: 300;
+      font-size: 0.8125rem;
+      font-weight: 400;
       color: var(--secondary);
       line-height: 1.5;
     }
@@ -205,9 +196,9 @@
 
     .view-all-link {
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--primary);
       border-bottom: 1px solid var(--primary);
@@ -270,7 +261,7 @@
       font-family: var(--font-serif);
       font-size: 2rem;
       font-weight: 300;
-      color: var(--primary-container);
+      color: var(--primary);
       opacity: 0.7;
       font-style: italic;
       flex-shrink: 0;
@@ -279,9 +270,9 @@
 
     .cvd-title {
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       margin-bottom: var(--space-2);
     }
@@ -295,6 +286,10 @@
     }
 
     /* ─── Stats Strip ───────────────────────────────── */
+    .stats-section .stat-label {
+      color: rgba(243, 240, 239, 0.7);
+    }
+
     .stats-section {
       background: var(--inverse-surface);
       padding: var(--space-12) 0;
@@ -387,21 +382,21 @@
 
     .review-name {
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
     }
 
     .review-location {
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       color: var(--secondary);
       margin-top: 2px;
     }
 
     .review-card.featured .review-location {
-      color: rgba(243, 240, 239, 0.5);
+      color: rgba(243, 240, 239, 0.68);
     }
 
     .review-card.featured .review-author {
@@ -448,11 +443,11 @@
 
     .collection-tile-tag {
       font-family: var(--font-sans);
-      font-size: 0.45rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--primary-container);
+      color: var(--primary-fixed);
       margin-bottom: var(--space-2);
     }
 
@@ -466,7 +461,7 @@
 
     .collection-tile-sub {
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 400;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -518,9 +513,9 @@
       border: none;
       padding: 14px 24px;
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background var(--transition-base);
@@ -571,9 +566,9 @@
 
     .footer-col-title {
       font-family: var(--font-sans);
-      font-size: 0.5rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--primary-container);
       margin-bottom: var(--space-6);
@@ -609,8 +604,8 @@
 
     .footer-copy {
       font-family: var(--font-sans);
-      font-size: 0.45rem;
-      letter-spacing: 0.25em;
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(243, 240, 239, 0.3);
     }
@@ -622,8 +617,8 @@
 
     .footer-social {
       font-family: var(--font-sans);
-      font-size: 0.45rem;
-      letter-spacing: 0.25em;
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(243, 240, 239, 0.4);
       transition: color var(--transition-base);
@@ -648,7 +643,7 @@
       border-bottom: 1px solid rgba(243, 240, 239, 0.2);
       padding: 10px 0;
       font-family: var(--font-sans);
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
       letter-spacing: 0.1em;
       color: var(--inverse-on-surface);
       outline: none;
@@ -767,12 +762,6 @@
         margin-top: 0;
       }
 
-      .hero-eyebrow {
-        font-size: 0.55rem;
-        letter-spacing: 0.22em;
-        margin-bottom: var(--space-2);
-        color: var(--primary-container);
-      }
 
       .hero-title {
         font-size: clamp(2rem, 6.8vw, 2.75rem);
@@ -781,11 +770,11 @@
       }
 
       .hero-sub {
-        font-size: 0.72rem;
+        font-size: 0.9375rem;
         line-height: 1.6;
         margin-bottom: var(--space-6);
         max-width: 330px;
-        color: rgba(255, 255, 255, 0.72);
+        color: rgba(255, 255, 255, 0.86);
       }
 
       .hero-actions {
@@ -847,7 +836,7 @@
       }
 
       .stat-label {
-        font-size: 0.5rem;
+        font-size: 0.6875rem;
         letter-spacing: 0.18em;
       }
 
@@ -887,7 +876,7 @@
       }
 
       .stat-label {
-        font-size: 0.45rem;
+        font-size: 0.6875rem;
         letter-spacing: 0.12em;
       }
 
@@ -899,17 +888,16 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#hero">Skip to content</a>
 
   <!-- ─── Announcement Banner ──────────────────────────────── -->
-  <div class="announcement-banner">
-    <div class="announcement-ticker" id="ticker">
-      <span>Complimentary global shipping on all Atelier orders <span class="dot-sep"></span> IGI Certified Brilliance
-        <span class="dot-sep"></span> Up to 40% more diamond for your budget <span class="dot-sep"></span> Free resizing
-        within 30 days</span>
-      <span>Complimentary global shipping on all Atelier orders <span class="dot-sep"></span> IGI Certified Brilliance
-        <span class="dot-sep"></span> Up to 40% more diamond for your budget <span class="dot-sep"></span> Free resizing
-        within 30 days</span>
-    </div>
+  <div class="announcement-banner" role="region" aria-label="Véris promises">
+    <ul class="announcement-list">
+      <li>Complimentary global shipping on all Atelier orders</li>
+      <li>IGI Certified Brilliance</li>
+      <li>Up to 40% more diamond for your budget</li>
+      <li>Free resizing within 30 days</li>
+    </ul>
   </div>
 
   <!-- ─── Navigation ───────────────────────────────────────── -->
@@ -955,13 +943,13 @@
   <div class="modal-overlay" id="quickview-overlay">
     <div class="modal-panel">
       <div class="modal-image loupe-container" id="qv-loupe">
-        <img id="qv-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;" />
+        <img id="qv-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="width:100%;height:100%;object-fit:cover;" />
       </div>
       <div class="modal-body">
         <button class="modal-close" data-quickview-close>✕ Close</button>
         <div style="padding-top:var(--space-8);">
           <div
-            style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:var(--primary);margin-bottom:var(--space-2)">
+            style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary);margin-bottom:var(--space-2)">
             Véris Atelier</div>
           <div id="qv-name"
             style="font-family:var(--font-sans);font-size:0.75rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:var(--space-2)">
@@ -970,7 +958,7 @@
             style="font-family:var(--font-serif);font-size:1.25rem;font-style:italic;color:var(--primary);font-weight:300;margin-bottom:var(--space-4)">
           </div>
           <div id="qv-price"
-            style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--secondary)">
+            style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary)">
           </div>
         </div>
         <p id="qv-desc"
@@ -985,13 +973,12 @@
   </div>
 
   <!-- ─── Hero ─────────────────────────────────────────────── -->
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" tabindex="-1">
     <div class="hero-bg">
       <img class="hero-parallax-img" src="assets/hero-model.jpg" alt="Model wearing Véris diamond jewelry" />
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content animate-fade-up">
-      <p class="hero-eyebrow">IGI Certified · Handcrafted in Surat · 100% Ethical</p>
       <h1 class="hero-title">
         Engineered<br />Diamonds.
         <em>Timeless Luxury.</em>
@@ -1000,8 +987,7 @@
       </p>
       <div class="hero-actions">
         <a href="collections.html" class="btn btn-primary btn-lg" id="hero-shop-btn">Shop Collections</a>
-        <a href="ring-builder.html" class="btn btn-ghost btn-lg" id="hero-design-btn"
-          style="color:#fff;border-color:rgba(255,255,255,0.4)">Design Yours</a>
+        <a href="ring-builder.html" class="btn btn-ghost-light btn-lg" id="hero-design-btn">Design Yours</a>
       </div>
     </div>
     <div class="hero-scroll">
@@ -1044,7 +1030,6 @@
     <div class="container">
       <div class="section-head-row reveal">
         <div>
-          <div class="section-eyebrow">The Boutique</div>
           <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.5rem)">Our Signature Icons</h2>
         </div>
         <a href="collections.html" class="view-all-link">View All Collections</a>
@@ -1060,7 +1045,6 @@
     <div class="container">
       <div class="section-head-row reveal" style="margin-bottom:var(--space-8)">
         <div>
-          <div class="section-eyebrow">Explore</div>
           <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.5rem)">Shop by Category</h2>
         </div>
       </div>
@@ -1101,7 +1085,7 @@
           <img src="assets/cvd-process.jpg" alt="CVD Diamond Synthesis Reactor" />
           <div class="editorial-quote-card">
             <div
-              style="font-family:var(--font-sans);font-size:0.45rem;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:var(--primary-container);margin-bottom:var(--space-3)">
+              style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary-container);margin-bottom:var(--space-3)">
               The Science</div>
             <p style="font-family:var(--font-serif);font-style:italic;font-size:0.8125rem;line-height:1.7">"Identical
               atom-for-atom to mined diamonds, without the cost to Earth."</p>
@@ -1109,7 +1093,6 @@
         </div>
         <div class="editorial-text-side">
           <div>
-            <div class="section-eyebrow">Innovation</div>
             <h2 class="section-title">Why CVD<br />Diamonds?</h2>
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--space-10)">
@@ -1173,10 +1156,9 @@
     <div class="container">
       <div class="section-head-row reveal"
         style="justify-content:center;flex-direction:column;align-items:center;text-align:center;margin-bottom:var(--space-12)">
-        <div class="section-eyebrow">Client Stories</div>
         <h2 class="section-title">Voices of Véris</h2>
         <p
-          style="font-family:var(--font-sans);font-size:0.5625rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--secondary);margin-top:var(--space-2)">
+          style="font-family:var(--font-sans);font-size:0.6875rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary);margin-top:var(--space-2)">
           Verified Purchases & Testimonials</p>
       </div>
       <div class="testimonials-grid reveal">
@@ -1239,7 +1221,6 @@
   <section class="cta-section">
     <div class="container">
       <div style="max-width:740px;margin:0 auto;" class="reveal">
-        <div class="section-eyebrow" style="text-align:center;margin-bottom:var(--space-4)">Experience the Future</div>
         <h2
           style="font-family:var(--font-serif);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;letter-spacing:-0.025em;line-height:1.05;text-align:center;margin-bottom:var(--space-8)">
           Elevate Your Story<br />with Ethical Sparkle.</h2>
@@ -1288,7 +1269,7 @@
         <div>
           <div class="footer-col-title">Newsletter</div>
           <p
-            style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:300;color:rgba(243,240,239,0.5);line-height:1.7;margin-bottom:var(--space-4)">
+            style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:400;color:rgba(243,240,239,0.72);line-height:1.7;margin-bottom:var(--space-4)">
             Join the circle of curated elegance. Be first for new collections and exclusive offers.</p>
           <form class="footer-newsletter-form" data-newsletter-form>
             <input type="email" class="footer-newsletter-input" placeholder="YOUR EMAIL" required />

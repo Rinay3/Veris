@@ -180,7 +180,7 @@ const Search = {
   renderResults(products) {
     if (!this.results) return;
     if (products.length === 0) {
-      this.results.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;font-family:var(--font-sans);font-size:0.625rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary)">No results found</div>`;
+      this.results.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;font-family:var(--font-sans);font-size:0.6875rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--secondary)">No results found</div>`;
       return;
     }
     this.results.innerHTML = products.map(p => `
@@ -189,7 +189,7 @@ const Search = {
         <div>
           <div class="search-result-name">${p.name}</div>
           <div class="search-result-price">${p.sub}</div>
-          <div style="font-family:var(--font-sans);font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--secondary);margin-top:2px">from $${p.price.toLocaleString()}</div>
+          <div style="font-family:var(--font-sans);font-size:0.6875rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--secondary);margin-top:2px">from $${p.price.toLocaleString()}</div>
         </div>
       </a>
     `).join('');
@@ -535,7 +535,7 @@ const SizeGuideModal = {
             </table>
 
             <div style="background:var(--surface-low);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-2)">
-              <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">How to Measure at Home</div>
+              <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">How to Measure at Home</div>
               <p style="font-family:var(--font-sans);font-size:0.75rem;color:var(--secondary);line-height:1.6">Wrap a non-stretches string or strip of paper snugly around your knuckle and ring finger base. Mark the overlap point with a pen, measure against a millimeter ruler, and match with the circumference table above.</p>
             </div>
           </div>
@@ -581,11 +581,11 @@ const PolicyModals = {
         <p style="font-family:var(--font-sans);font-size:0.8125rem;color:var(--secondary);line-height:1.8">All Véris creations are handcrafted to order in our Surat atelier and shipped worldwide via insured armored couriers (Ferrari Group / Malca-Amit / FedEx Priority).</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-4)">
           <div style="background:var(--surface-low);padding:var(--space-4)">
-            <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">Express Atelier (Free)</div>
+            <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">Express Atelier (Free)</div>
             <p style="font-family:var(--font-sans);font-size:0.6875rem;color:var(--secondary);margin-top:4px">7–14 business days worldwide. 100% insured up to point of delivery signature.</p>
           </div>
           <div style="background:var(--surface-low);padding:var(--space-4)">
-            <div style="font-family:var(--font-sans);font-size:0.5625rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">White Glove Priority ($95)</div>
+            <div style="font-family:var(--font-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary)">White Glove Priority ($95)</div>
             <p style="font-family:var(--font-sans);font-size:0.6875rem;color:var(--secondary);margin-top:4px">3–5 business days expedited with personal appointment handover in major metro areas.</p>
           </div>
         </div>
@@ -670,8 +670,35 @@ const PolicyModals = {
   }
 };
 
+// ─── Announcement bar: rotate one promise at a time on narrow screens ──
+function initAnnouncements() {
+  const list = document.querySelector('.announcement-list');
+  if (!list) return;
+  const items = [...list.children];
+  const narrow = window.matchMedia('(max-width: 1180px)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, timer = null, paused = false;
+
+  const show = (i) => items.forEach((li, n) => li.classList.toggle('is-active', n === i));
+  const stop = () => { clearInterval(timer); timer = null; list.classList.remove('is-rotating'); items.forEach(li => li.classList.remove('is-active')); };
+  const start = () => {
+    stop();
+    if (!narrow.matches || still.matches || items.length < 2) return;
+    list.classList.add('is-rotating');
+    show(index);
+    timer = setInterval(() => { if (!paused) { index = (index + 1) % items.length; show(index); } }, 4500);
+  };
+
+  list.addEventListener('mouseenter', () => { paused = true; });
+  list.addEventListener('mouseleave', () => { paused = false; });
+  narrow.addEventListener('change', start);
+  still.addEventListener('change', start);
+  start();
+}
+
 // ─── Init ──────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initAnnouncements();
   Toast.init();
   Search.init();
   QuickView.init();
